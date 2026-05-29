@@ -117,7 +117,7 @@ public class OpenSubtitleDownloader : ISubtitleProvider
             }
             catch (IOException ex)
             {
-                throw new IOException(string.Format(CultureInfo.InvariantCulture, "IOException while computing hash for {0}", request.MediaPath), ex);
+                _logger.LogWarning(ex, "Could not compute hash for {Path}, falling back to metadata-only search", request.MediaPath);
             }
         }
 
